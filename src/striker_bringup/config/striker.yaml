@@ -1,0 +1,33 @@
+# Shared by every node: the simulator draws the camera image with the same
+# camera model the detector uses to turn pixels back into field positions.
+/**:
+  ros__parameters:
+    ball_radius: 0.11
+    camera.width: 320
+    camera.height: 240
+    camera.hfov_deg: 70.0
+    camera.mount_height: 0.55
+    camera.tilt_deg: 35.0   # tilted enough to still see the ball at the robot's feet
+
+field_sim:
+  ros__parameters:
+    field_length: 9.0
+    field_width: 6.0
+    goal_width: 2.6
+    rate: 30.0
+    seed: 7
+
+ball_detector:
+  ros__parameters:
+    detector: hsv           # or "yolo" if ultralytics is installed
+    hsv_lower: [5, 120, 120]
+    hsv_upper: [22, 255, 255]
+
+striker_brain:
+  ros__parameters:
+    tick_rate: 20.0
+    goal_x: 4.5
+    standoff: 0.55
+    final_standoff: 0.3
+    kick_distance: 0.45
+    max_speed: 0.5

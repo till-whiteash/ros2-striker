@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Striker behaviour: find the ball, get behind it, line up with the goal, kick. -->
+<root BTCPP_format="4" main_tree_to_execute="Striker">
+  <BehaviorTree ID="Striker">
+    <Fallback name="root">
+      <Sequence name="play_ball">
+        <BallVisible/>
+        <Fallback name="kick_or_approach">
+          <Sequence name="shoot">
+            <BallInKickRange/>
+            <AlignedToGoal/>
+            <KickBall/>
+          </Sequence>
+          <ApproachBehindBall/>
+        </Fallback>
+      </Sequence>
+      <SearchBall/>
+    </Fallback>
+  </BehaviorTree>
+</root>
